@@ -89,12 +89,12 @@ int main(int argc, char** argv)
 	}
 	
 	
-	const std::string left = "left" + infile;
+	const std::string left = "left_" + infile;
 	FILE* fo = fopen(left.c_str(), "wb");
 	pgm_writepgm(fo, out0, w*zoom, h*zoom, 255, RPGM_FORMAT);
 	fclose(fo);
 
-	const std::string right = "right" + infile;
+	const std::string right = "right_" + infile;
 	fo = fopen(right.c_str(), "wb");
 	pgm_writepgm(fo, out1, w*zoom, h*zoom, 255, RPGM_FORMAT);
 	fclose(fo);

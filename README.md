@@ -2,7 +2,13 @@
 
 See https://en.wikipedia.org/wiki/Visual_cryptography to get the idea.
 
-## Example
+## Compiling:
+On Debian GNU/Linux you need  `libnetpbm-dev` (and a C++ compiler, of course):
+```
+c++ -Wall -O3 -o visualcrypto visualcrypto.cc -lnetpbm
+```
+
+## Example run
 Consider this image:
  ![Original image](doc/example-code.png)
 

@@ -7,7 +7,7 @@ int main(int argc, char** argv)
 {
 	std::string infile;
 	long seed = 0;
-	int zoom = 1;
+	int zoom = 2;
 	int a = 0;
 	while( (a = getopt(argc, argv, "s:i:z:h")) != -1)
 	{
@@ -71,6 +71,13 @@ int main(int argc, char** argv)
 		}
 	}
 	
+	for(int y=0; y<20; ++y)
+	for(int x=0; x<20-y; ++x)
+	{
+		out0[y][x] = 0;
+		out1[y][x] = (x<18-y) ? 255 : 0;
+	}
+	
 	for(int x=0; x<w*zoom; ++x)
 	{
 		out0[0][x] = out0[1][x] = out1[0][x] = out1[1][x] = 0;
@@ -81,11 +88,6 @@ int main(int argc, char** argv)
 		out0[y][0] = out0[y][1] = out1[y][0] = out1[y][1] = 0;
 	}
 	
-	for(int y=0; y<20; ++y)
-	for(int x=0; x<20-y; ++x)
-	{
-		out0[y][x] = out1[y][x] = 0;
-	}
 	
 	const std::string left = "left" + infile;
 	FILE* fo = fopen(left.c_str(), "wb");
